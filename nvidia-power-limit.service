@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply NVIDIA GPU tuning (memory offset +1200 MHz, 475 W power limit)
+After=systemd-modules-load.service nvidia-persistenced.service
+Wants=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nvidia-gpu-tune.py
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
