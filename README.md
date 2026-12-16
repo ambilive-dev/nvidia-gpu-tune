@@ -23,6 +23,14 @@ Qwen4-35B-A3B): up to 598 tokens/s on dialogue, TTFT 0.14 s.
 
 ## Installation
 
+A convenience installer does the same steps (requires sudo):
+
+```bash
+sudo ./install.sh
+```
+
+Or manually:
+
 ```bash
 sudo cp nvidia-gpu-tune.py /usr/local/sbin/
 sudo chmod +x /usr/local/sbin/nvidia-gpu-tune.py
@@ -105,6 +113,14 @@ Qwen4-35B-A3B): до 598 токенов в секунду на диалоге, T
 - `99-nvidia-gpu-tune` — хук systemd-sleep, повторяет тюнинг после резюма.
 
 ## Установка
+
+Удобный инсталлятор выполняет те же шаги (нужен sudo):
+
+```bash
+sudo ./install.sh
+```
+
+Или вручную:
 
 ```bash
 sudo cp nvidia-gpu-tune.py /usr/local/sbin/
@@ -191,6 +207,14 @@ diálogo, TTFT 0,14 s.
 - `99-nvidia-gpu-tune` — hook de systemd-sleep, reaplica el ajuste tras reanudar.
 
 ## Instalación
+
+Un instalador cómodo realiza los mismos pasos (requiere sudo):
+
+```bash
+sudo ./install.sh
+```
+
+O manualmente:
 
 ```bash
 sudo cp nvidia-gpu-tune.py /usr/local/sbin/
