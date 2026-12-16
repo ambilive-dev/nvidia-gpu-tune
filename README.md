@@ -18,7 +18,8 @@ Qwen4-35B-A3B): up to 598 tokens/s on dialogue, TTFT 0.14 s.
 ## Files
 
 - `nvidia-gpu-tune.py` — the script: python3 + ctypes, library `libnvidia-ml.so.1`;
-- `nvidia-power-limit.service` — systemd `oneshot` service, `RemainAfterExit=yes`.
+- `nvidia-power-limit.service` — systemd `oneshot` service, `RemainAfterExit=yes`;
+- `99-nvidia-gpu-tune` — systemd-sleep hook, re-applies the tuning after resume.
 
 ## Installation
 
@@ -28,7 +29,20 @@ sudo chmod +x /usr/local/sbin/nvidia-gpu-tune.py
 sudo cp nvidia-power-limit.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now nvidia-power-limit.service
+
+# optional but recommended: survive suspend/resume
+sudo cp 99-nvidia-gpu-tune /etc/systemd/system-sleep/
+sudo chmod 0755 /etc/systemd/system-sleep/99-nvidia-gpu-tune
+sudo touch /var/log/nvidia-gpu-tune-resume.log
 ```
+
+## Sleep and resume
+
+Suspend powers the GPU down, and resume re-initialises it: the power limit drops back
+to stock while the memory offset may survive. A boot-time service never runs again, so
+the limit would silently stay at 600 W. The `99-nvidia-gpu-tune` hook is called by
+systemd-sleep with `post` after resume and runs the same script again; the result goes
+to `/var/log/nvidia-gpu-tune-resume.log`.
 
 ## Verification
 
@@ -87,7 +101,8 @@ Qwen4-35B-A3B): до 598 токенов в секунду на диалоге, T
 ## Файлы
 
 - `nvidia-gpu-tune.py` — скрипт: python3 + ctypes, библиотека `libnvidia-ml.so.1`;
-- `nvidia-power-limit.service` — служба systemd `oneshot`, `RemainAfterExit=yes`.
+- `nvidia-power-limit.service` — служба systemd `oneshot`, `RemainAfterExit=yes`;
+- `99-nvidia-gpu-tune` — хук systemd-sleep, повторяет тюнинг после резюма.
 
 ## Установка
 
@@ -97,7 +112,21 @@ sudo chmod +x /usr/local/sbin/nvidia-gpu-tune.py
 sudo cp nvidia-power-limit.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now nvidia-power-limit.service
+
+# по желанию, но настоятельно: переживать сон и резюм
+sudo cp 99-nvidia-gpu-tune /etc/systemd/system-sleep/
+sudo chmod 0755 /etc/systemd/system-sleep/99-nvidia-gpu-tune
+sudo touch /var/log/nvidia-gpu-tune-resume.log
 ```
+
+## Сон и резюм
+
+Сон обесточивает видеокарту, а резюм инициализирует её заново: лимит мощности
+откатывается к стоку, смещение памяти при этом может выжить. Служба, привязанная к
+загрузке, больше не запускается, и лимит молча остаётся на 600 Вт. Хук
+`99-nvidia-gpu-tune` вызывается systemd-sleep с аргументом `post` после резюма и
+запускает тот же скрипт ещё раз; результат пишется в
+`/var/log/nvidia-gpu-tune-resume.log`.
 
 ## Проверка
 
@@ -158,7 +187,8 @@ diálogo, TTFT 0,14 s.
 ## Archivos
 
 - `nvidia-gpu-tune.py` — el script: python3 + ctypes, biblioteca `libnvidia-ml.so.1`;
-- `nvidia-power-limit.service` — servicio systemd `oneshot`, `RemainAfterExit=yes`.
+- `nvidia-power-limit.service` — servicio systemd `oneshot`, `RemainAfterExit=yes`;
+- `99-nvidia-gpu-tune` — hook de systemd-sleep, reaplica el ajuste tras reanudar.
 
 ## Instalación
 
@@ -168,7 +198,20 @@ sudo chmod +x /usr/local/sbin/nvidia-gpu-tune.py
 sudo cp nvidia-power-limit.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now nvidia-power-limit.service
+
+# opcional pero recomendado: sobrevivir a la suspensión y reanudación
+sudo cp 99-nvidia-gpu-tune /etc/systemd/system-sleep/
+sudo chmod 0755 /etc/systemd/system-sleep/99-nvidia-gpu-tune
+sudo touch /var/log/nvidia-gpu-tune-resume.log
 ```
+
+## Suspensión y reanudación
+
+La suspensión apaga la GPU y la reanudación la reinicializa: el límite de potencia vuelve
+al valor de serie, mientras que el desplazamiento de memoria puede sobrevivir. El servicio
+de arranque no se ejecuta de nuevo y el límite se queda silenciosamente en 600 W. El hook
+`99-nvidia-gpu-tune` lo llama systemd-sleep con el argumento `post` tras reanudar y ejecuta
+el mismo script otra vez; el resultado va a `/var/log/nvidia-gpu-tune-resume.log`.
 
 ## Verificación
 

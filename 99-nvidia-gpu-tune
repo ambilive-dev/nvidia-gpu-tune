@@ -1,0 +1,25 @@
+#!/bin/bash
+# Re-apply NVIDIA GPU tuning after resume from suspend/hibernate.
+#
+# Why: nvidia-power-limit.service is a boot-time oneshot. Suspend powers the GPU
+# down and resume re-initialises it, so the power limit silently falls back to the
+# stock value (600 W on an RTX 5090) while the memory offset may survive. No boot
+# happens, so the service does not run again.
+#
+# systemd-sleep calls every file in /etc/systemd/system-sleep/ with "pre" before
+# sleep and "post" after resume. We only act on "post".
+#
+# Install:
+#   sudo cp 99-nvidia-gpu-tune /etc/systemd/system-sleep/
+#   sudo chmod 0755 /etc/systemd/system-sleep/99-nvidia-gpu-tune
+#   sudo touch /var/log/nvidia-gpu-tune-resume.log
+#
+# Check after a suspend/resume cycle:
+#   tail /var/log/nvidia-gpu-tune-resume.log
+#   nvidia-smi --query-gpu=power.limit,clocks.mem.max --format=csv
+
+case "$1" in
+  post)
+    /usr/local/sbin/nvidia-gpu-tune.py >> /var/log/nvidia-gpu-tune-resume.log 2>&1
+    ;;
+esac
