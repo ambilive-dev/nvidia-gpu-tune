@@ -9,7 +9,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now nvidia-power-limit.service
 
 # optional but recommended: survive suspend/resume
-sudo cp 99-nvidia-gpu-tune /etc/systemd/system-sleep/99-nvidia-gpu-tune
-sudo chmod 0755 /etc/systemd/system-sleep/99-nvidia-gpu-tune
+sudo cp 99-nvidia-gpu-tune /usr/lib/systemd/system-sleep/99-nvidia-gpu-tune
+sudo chmod 0755 /usr/lib/systemd/system-sleep/99-nvidia-gpu-tune
 sudo touch /var/log/nvidia-gpu-tune-resume.log
 echo 'OK: tuning will be applied at boot and after resume.'

@@ -6,12 +6,12 @@
 # stock value (600 W on an RTX 5090) while the memory offset may survive. No boot
 # happens, so the service does not run again.
 #
-# systemd-sleep calls every file in /etc/systemd/system-sleep/ with "pre" before
+# systemd-sleep calls every file in /usr/lib/systemd/system-sleep/ with "pre" before
 # sleep and "post" after resume. We only act on "post".
 #
 # Install:
-#   sudo cp 99-nvidia-gpu-tune /etc/systemd/system-sleep/
-#   sudo chmod 0755 /etc/systemd/system-sleep/99-nvidia-gpu-tune
+#   sudo cp 99-nvidia-gpu-tune /usr/lib/systemd/system-sleep/
+#   sudo chmod 0755 /usr/lib/systemd/system-sleep/99-nvidia-gpu-tune
 #   sudo touch /var/log/nvidia-gpu-tune-resume.log
 #
 # Check after a suspend/resume cycle:

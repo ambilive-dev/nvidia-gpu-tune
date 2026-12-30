@@ -39,8 +39,8 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now nvidia-power-limit.service
 
 # optional but recommended: survive suspend/resume
-sudo cp 99-nvidia-gpu-tune /etc/systemd/system-sleep/
-sudo chmod 0755 /etc/systemd/system-sleep/99-nvidia-gpu-tune
+sudo cp 99-nvidia-gpu-tune /usr/lib/systemd/system-sleep/
+sudo chmod 0755 /usr/lib/systemd/system-sleep/99-nvidia-gpu-tune
 sudo touch /var/log/nvidia-gpu-tune-resume.log
 ```
 
@@ -130,8 +130,8 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now nvidia-power-limit.service
 
 # по желанию, но настоятельно: переживать сон и резюм
-sudo cp 99-nvidia-gpu-tune /etc/systemd/system-sleep/
-sudo chmod 0755 /etc/systemd/system-sleep/99-nvidia-gpu-tune
+sudo cp 99-nvidia-gpu-tune /usr/lib/systemd/system-sleep/
+sudo chmod 0755 /usr/lib/systemd/system-sleep/99-nvidia-gpu-tune
 sudo touch /var/log/nvidia-gpu-tune-resume.log
 ```
 
@@ -224,8 +224,8 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now nvidia-power-limit.service
 
 # opcional pero recomendado: sobrevivir a la suspensión y reanudación
-sudo cp 99-nvidia-gpu-tune /etc/systemd/system-sleep/
-sudo chmod 0755 /etc/systemd/system-sleep/99-nvidia-gpu-tune
+sudo cp 99-nvidia-gpu-tune /usr/lib/systemd/system-sleep/
+sudo chmod 0755 /usr/lib/systemd/system-sleep/99-nvidia-gpu-tune
 sudo touch /var/log/nvidia-gpu-tune-resume.log
 ```
 
